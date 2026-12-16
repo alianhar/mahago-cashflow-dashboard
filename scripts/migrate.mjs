@@ -2,11 +2,18 @@
 import pg from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { findDbUrl, dbLikeKeys } from "./db-url.mjs";
 
-const url = process.env.DATABASE_URL;
+const url = findDbUrl(process.env, { direct: true });
 if (!url) {
+  const keys = dbLikeKeys();
   console.error(
-    "\nDATABASE_URL belum ada. Tambahkan database Neon dari tab Storage di Vercel, lalu deploy ulang.\n"
+    "\nAlamat database tidak ditemukan saat build.\n" +
+      "Di Vercel: Settings > Environment Variables, pastikan ada DATABASE_URL untuk Production dan Preview,\n" +
+      "atau sambungkan database Neon ke project ini dari tab Storage, lalu deploy ulang.\n" +
+      (keys.length
+        ? `Variabel yang mirip dan terlihat saat build: ${keys.join(", ")}\n`
+        : "Tidak ada satu pun variabel database yang terlihat saat build.\n")
   );
   process.exit(1);
 }
