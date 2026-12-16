@@ -56,16 +56,16 @@ h3 { font-size: 16px; font-weight: 700; }
   background: var(--green); color: #fff; border: var(--border); border-radius: 8px;
   padding: 0 8px; box-shadow: 3px 3px 0 var(--ink);
 }
-.logo img { height: 34px; width: auto; display: block; }
+.logo img { height: 36px; width: auto; display: block; }
 .logo small { font-size: 13px; font-weight: 700; background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 0 6px; }
 .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
-.nav a, .nav button {
+.nav a, .logout button {
   text-decoration: none; font-weight: 700; font-size: 14px;
   padding: 6px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff;
   box-shadow: 2px 2px 0 var(--ink); cursor: pointer; font-family: inherit; color: var(--ink);
 }
 .nav a.active { background: var(--green); color: #fff; }
-.nav a:hover, .nav button:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.nav a:hover, .logout button:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 
 /* ---------- blocks */
 .card {
@@ -171,8 +171,83 @@ td.wrap { white-space: normal; min-width: 180px; }
 .absen-row td { vertical-align: middle; }
 .absen-row.off { background: var(--red-soft); }
 
-@media (max-width: 640px) {
-  h1 { font-size: 24px; }
-  .stat-value { font-size: 24px; }
-  .nav { margin-left: 0; width: 100%; }
+
+/* ---------- absen */
+.absen-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.save-bar { margin-top: 16px; }
+
+/* ---------- menu bawah (HP) */
+.tabbar { display: none; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+.topbar { padding-top: env(safe-area-inset-top); }
+
+/* Tabel bisa digeser ke samping; kolom pertama tetap terlihat. */
+.table-wrap { -webkit-overflow-scrolling: touch; }
+td { background: #fff; }
+.absen-row.off td { background: var(--red-soft); }
+th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; }
+td:first-child { box-shadow: 2px 0 0 var(--ink); }
+
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  h1 { font-size: 23px; }
+  h2 { font-size: 18px; }
+  .stat-value { font-size: 23px; }
+  .wrap { padding: 16px 12px calc(96px + env(safe-area-inset-bottom)); }
+
+  .topbar-inner { padding: 8px 12px; flex-wrap: nowrap; }
+  .logo img { height: 30px; }
+  .nav { display: none; }
+  .logout { margin-left: auto; }
+
+  .tabbar {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: #fff; border-top: var(--border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar a {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    text-decoration: none; font-size: 11px; font-weight: 800; color: var(--ink);
+    padding: 6px 0; border: 2px solid transparent; border-radius: 10px; margin: 0 2px;
+  }
+  .tabbar a.active { background: var(--green); color: #fff; border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+
+  /* Ukuran 16px supaya iPhone tidak zoom saat mengetik. */
+  input[type="text"], input[type="password"], input[type="date"], input[type="tel"],
+  input[type="number"], select, textarea { font-size: 16px; padding: 10px; }
+  .btn { padding: 10px 14px; }
+  .btn.sm { padding: 7px 10px; }
+  .card { padding: 14px; }
+  .grid { gap: 12px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4 .stat-value { font-size: 19px; word-break: break-word; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .page-head { align-items: flex-start; }
+  .page-head .row { width: 100%; }
+  th, td { padding: 9px 10px; }
+  .bars { gap: 4px; }
+  .bar-val { font-size: 10px; }
+  .bar-label { font-size: 10px; }
+
+  /* Absen: kotak centang besar dan tombol simpan selalu terlihat. */
+  .absen-table .check { font-size: 13px; padding: 6px 0; }
+  .absen-table .check input { width: 26px; height: 26px; }
+  .save-bar {
+    position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 5;
+    background: var(--paper); padding: 10px 0; margin-top: 8px;
+  }
+  .save-bar .btn { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .tabbar a { font-size: 10px; }
+}
+
+/* Saat dibuka sebagai aplikasi yang dipasang di layar utama. */
+@media (display-mode: standalone) {
+  body { overscroll-behavior-y: none; }
 }

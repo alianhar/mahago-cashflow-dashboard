@@ -32,9 +32,18 @@ Setelah itu setiap push ke branch `main` akan otomatis deploy ulang.
 - **Setiap Jumat:** buka **Tagihan**, catat setoran dari tombol **Catat bayar**, dan kirim pengingat WA ke yang belum bayar.
 - **Uang keluar atau pindah saldo:** catat di **Buku kas**.
 
+## Pasang di HP
+
+Aplikasi ini bisa dipasang di layar utama HP seperti aplikasi biasa (PWA).
+
+- **Android (Chrome):** buka alamat aplikasi, tekan menu titik tiga, lalu **Tambahkan ke layar utama** atau **Instal aplikasi**.
+- **iPhone (Safari):** buka alamat aplikasi, tekan tombol **Bagikan**, lalu **Tambah ke Layar Utama**.
+
+Data kas selalu diambil langsung dari server dan tidak disimpan di HP. Kalau sinyal hilang, aplikasi menampilkan halaman "sedang tidak ada internet".
+
 ## Logo
 
-Taruh file logo di `public/logo.png` lalu push. Kalau file itu tidak ada, aplikasi memakai tulisan "mahago".
+Logo resmi ada di `public/logo.png` (header) dan `public/brand/`. Ikon aplikasi ada di `public/icon-*.png`, `src/app/icon.png` dan `src/app/apple-icon.png`.
 
 ## Menjalankan di komputer sendiri
 

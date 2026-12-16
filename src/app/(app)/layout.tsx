@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import { logoutAction } from "@/app/actions";
 import { Logo } from "@/components/ui";
-import { NavLinks } from "@/components/nav";
+import { NavLinks, TabBar } from "@/components/nav";
 
 export const dynamic = "force-dynamic";
 
@@ -14,15 +14,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Logo />
           <nav className="nav">
             <NavLinks />
-            <form action={logoutAction}>
-              <button type="submit" title={`Masuk sebagai ${admin.name}`}>
-                Keluar
-              </button>
-            </form>
           </nav>
+          <form action={logoutAction} className="logout">
+            <button type="submit" title={`Masuk sebagai ${admin.name}`}>
+              Keluar
+            </button>
+          </form>
         </div>
       </header>
       <main className="wrap">{children}</main>
+      <TabBar />
     </>
   );
 }

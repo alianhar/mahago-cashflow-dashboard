@@ -62,13 +62,12 @@ export default async function AbsenPage({ searchParams }: { searchParams: Promis
         <form action={saveAttendanceAction}>
           <input type="hidden" name="day" value={day} />
           <div className="table-wrap">
-            <table>
+            <table className="absen-table">
               <thead>
                 <tr>
                   <th>Driver</th>
                   <th>Ada order</th>
                   <th>Isi absen WA</th>
-                  <th>Catatan</th>
                 </tr>
               </thead>
               <tbody>
@@ -81,6 +80,12 @@ export default async function AbsenPage({ searchParams }: { searchParams: Promis
                       <td>
                         <input type="hidden" name="driver" value={d.id} />
                         <strong>{d.name}</strong>
+                        {(!r || onLeave) && (
+                          <div className="absen-tags">
+                            {!r && <span className="badge gray">Belum diisi</span>}
+                            {onLeave && <span className="badge blue">Libur kas</span>}
+                          </div>
+                        )}
                       </td>
                       <td>
                         <label className="check">
@@ -92,17 +97,13 @@ export default async function AbsenPage({ searchParams }: { searchParams: Promis
                           <input type="checkbox" name={`poll_${d.id}`} defaultChecked={r?.filledPoll ?? false} /> Absen
                         </label>
                       </td>
-                      <td className="small">
-                        {!r && <span className="badge gray">Belum diisi</span>}{" "}
-                        {onLeave && <span className="badge blue">Libur kas</span>}
-                      </td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-          <div className="row" style={{ marginTop: 16 }}>
+          <div className="row save-bar">
             <button className="btn primary" type="submit">Simpan absen {fmtDay(day)}</button>
           </div>
         </form>
